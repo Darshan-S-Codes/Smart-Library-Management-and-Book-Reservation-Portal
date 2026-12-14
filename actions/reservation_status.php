@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/../includes/bootstrap.php';require_role('librarian');if($_SERVER['REQUEST_METHOD']!== 'POST'||!csrf_verify())redirect('../manage_transactions.php');$id=(int)($_POST['id']??0);$status=$_POST['status']??'';if(!in_array($status,['approved','rejected'],true))redirect('../manage_transactions.php');$stmt=$mysqli->prepare('UPDATE Reservations SET status=? WHERE id=?');$stmt->bind_param('si',$status,$id);$stmt->execute();flash('success','Reservation '.$status.'.');redirect('../manage_transactions.php');

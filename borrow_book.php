@@ -1,0 +1,7 @@
+<?php
+require_once __DIR__.'/includes/bootstrap.php'; require_role('student');
+$pageTitle='Borrow a book - SmartLib'; require __DIR__.'/includes/header.php';
+$bookId=(int)($_GET['book_id']??0); $books=$mysqli->query('SELECT id,title,author,available_copies FROM Books WHERE available_copies>0 ORDER BY title');
+?>
+<section class="page-heading"><div><p class="eyebrow">Library services</p><h1>Borrow a book</h1></div></section><div class="form-layout"><form class="panel form-card" method="post" action="actions/borrow.php"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><div class="form-grid"><label class="span-2">Book<select name="book_id" required><option value="">Select an available book</option><?php while($b=$books->fetch_assoc()):?><option value="<?= (int)$b['id'] ?>" <?=$bookId==(int)$b['id']?'selected':''?>><?=e($b['title'])?> - <?=e($b['author'])?> (<?= (int)$b['available_copies'] ?> available)</option><?php endwhile;?></select></label><label>Borrow date<input type="date" name="borrow_date" value="<?=date('Y-m-d')?>" required></label><label>Expected return date<input type="date" id="returnDate" name="due_date" value="<?=date('Y-m-d',strtotime('+14 days'))?>" required></label></div><div class="form-note"><i class="fa-solid fa-circle-info"></i> Books may be borrowed for 14 days. Overdue fines are calculated at $5 per day.</div><button class="btn primary" type="submit">Confirm borrowing</button></form></div>
+<?php require __DIR__.'/includes/footer.php'; ?>

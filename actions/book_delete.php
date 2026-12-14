@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/../includes/bootstrap.php';require_role('librarian');if($_SERVER['REQUEST_METHOD']!== 'POST'||!csrf_verify())redirect('../manage_books.php');
+$id=(int)($_POST['id']??0);$used=$mysqli->prepare('SELECT 1 FROM BorrowTransactions WHERE book_id=? UNION SELECT 1 FROM Reservations WHERE book_id=? LIMIT 1');$used->bind_param('ii',$id,$id);$used->execute();if($used->get_result()->num_rows){flash('error','Books with transaction history cannot be deleted.');redirect('../manage_books.php');}$stmt=$mysqli->prepare('DELETE FROM Books WHERE id=?');$stmt->bind_param('i',$id);$stmt->execute();flash('success','Book deleted successfully.');redirect('../manage_books.php');

@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+if (!empty($_SESSION['user_id'])) redirect($_SESSION['role'] === 'librarian' ? 'admin_dashboard.php' : 'dashboard.php');
+$pageTitle = 'Sign in - SmartLib';
+$bodyClass = 'auth-page';
+?>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($pageTitle) ?></title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="css/style.css"></head>
+<body class="auth-page"><main class="auth-layout"><section class="auth-brand"><a class="brand light" href="#"><span class="brand-mark"><i class="fa-solid fa-book-open"></i></span><span>SmartLib Portal</span></a><div><span class="auth-kicker">Library workspace</span><h1>Your next great read starts here.</h1><p>Discover, reserve and manage your library activity in one focused workspace.</p></div></section>
+<section class="auth-panel"><form class="auth-card" method="post" action="actions/login.php"><div class="auth-heading"><p>Welcome back</p><h2>Sign in to your account</h2></div><?php render_flash(); ?><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><label>Email address<input type="email" name="email" required autocomplete="email" placeholder="name@example.com"></label><label>Password<div class="password-field"><input type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"><button type="button" class="password-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button></div></label><button class="btn primary full" type="submit">Sign in</button><p class="auth-switch">New to SmartLib? <a href="register.php">Create an account</a></p></form></section></main><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="js/app.js"></script></body></html>

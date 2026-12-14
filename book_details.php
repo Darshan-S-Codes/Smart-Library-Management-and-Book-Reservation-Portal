@@ -1,0 +1,8 @@
+<?php
+require_once __DIR__ . '/includes/bootstrap.php'; require_login();
+$id=(int)($_GET['id']??0); $stmt=$mysqli->prepare('SELECT b.*,c.category_name FROM Books b LEFT JOIN Categories c ON c.id=b.category_id WHERE b.id=?'); $stmt->bind_param('i',$id); $stmt->execute(); $book=$stmt->get_result()->fetch_assoc(); if(!$book){http_response_code(404);exit('Book not found.');}
+$pageTitle=e($book['title']).' - SmartLib'; require __DIR__.'/includes/header.php';
+?>
+<a class="back-link" href="book_catalogue.php"><i class="fa-solid fa-arrow-left"></i> Back to catalogue</a>
+<section class="book-detail"><div class="detail-cover"><i class="fa-solid fa-book-open"></i></div><div class="detail-content"><p class="eyebrow"><?= e($book['category_name']??'General') ?></p><h1><?= e($book['title']) ?></h1><p class="detail-author">by <?= e($book['author']) ?></p><p class="detail-description"><?= e($book['description']??'No description available.') ?></p><div class="detail-meta"><div><span>ISBN</span><strong><?= e($book['isbn']) ?></strong></div><div><span>Publisher</span><strong><?= e($book['publisher']??'Not specified') ?></strong></div><div><span>Published</span><strong><?= e((string)$book['publication_year']) ?></strong></div><div><span>Copies available</span><strong><?= (int)$book['available_copies'] ?> / <?= (int)$book['total_copies'] ?></strong></div></div><div class="detail-actions"><?php if($book['available_copies']>0):?><a class="btn primary" href="borrow_book.php?book_id=<?= $id ?>">Borrow this book</a><?php else:?><a class="btn amber" href="reserve_book.php?book_id=<?= $id ?>">Reserve this book</a><?php endif;?></div></div></section>
+<?php require __DIR__.'/includes/footer.php'; ?>
